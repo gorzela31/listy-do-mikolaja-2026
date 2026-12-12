@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rodzinne listy do Mikołaja 2026</title>
+<style>
+:root {color-scheme:light; --green:#174b3a; --red:#9d3039; --cream:#f8f3e8; --ink:#23352d;}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,sans-serif;min-height:100vh} header{background:var(--green);color:white;text-align:center;padding:44px 20px 36px;border-bottom:5px solid #c9a66b} header .ornament{font-size:35px} h1{font-family:Georgia,serif;font-size:clamp(30px,6vw,48px);line-height:1.15;margin:12px 0} header p{margin:8px auto;max-width:530px;color:#e5eee7} main{max-width:850px;margin:auto;padding:28px 18px 48px} h2{font-size:22px;margin:0 0 15px} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px} .person{background:white;border:1px solid #e4dccb;border-radius:16px;color:var(--ink);padding:22px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 3px 12px #20352c0b;display:flex;align-items:center;gap:14px;min-height:94px} .person:hover{border-color:var(--red);transform:translateY(-2px)} .person:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #b78a37;outline-offset:3px} .avatar{background:#f8ecea;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:26px;flex-shrink:0} .person strong{display:block;font-size:19px} .person small{color:#626c65} .letter{background:white;border:1px solid #e4dccb;border-radius:18px;padding:clamp(18px,5vw,36px);box-shadow:0 3px 20px #20352c0b} .letter h2{font: bold 32px Georgia,serif;color:var(--green)} .gift{border-top:1px solid #eee6d9;padding:16px 0} .gift h3{margin:0 0 4px;font-size:18px} .gift p{margin:4px 0;color:#46534a;white-space:pre-line}.letter>p{white-space:pre-line}.pending{color:#79613a;background:#faf4e5;border-radius:12px;padding:14px 16px}.person small.pending-label{color:#79613a} .gift a{display:inline-block;margin-top:8px;color:var(--red);font-weight:600} .back{border:none;background:none;color:var(--green);font:inherit;font-weight:600;padding:0 0 18px;cursor:pointer} footer{text-align:center;color:#66736a;font-size:13px;padding:10px 20px 26px} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="ornament" aria-hidden="true">🎄 ✨ 🎁</div><h1>Rodzinne listy do Mikołaja</h1><p>Bo najlepsze prezenty to te, które sprawiają prawdziwą radość.</p><p>Boże Narodzenie 2026</p></header>
+<main><section id="home"><h2>Kogo wylosowałeś lub wylosowałaś?</h2><p>Wybierz osobę, aby przeczytać jej list do Mikołaja.</p><div class="cards" id="cards"></div></section><section id="detail" hidden><button class="back" id="back">← Wszystkie listy</button><article class="letter" id="letter"></article></section><noscript>Włącz JavaScript, aby zobaczyć listy.</noscript></main>
+<footer>Wesołych Świąt! · Z miłością dla całej rodziny ❤️</footer>
+<script>
+// Tutaj można uzupełniać listy. Pusta wiadomość i lista prezentów oznaczają brak listu.
+const people = [
+  {
+    "id": "mirek",
+    "name": "Mirek",
+    "emoji": "🎅",
+    "message": "",
+    "gifts": [
+      {
+        "name": "Bon podarunkowy do Bricomarché",
+        "description": "",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "id": "bozena",
+    "name": "Bożena",
+    "emoji": "🎄",
+    "message": "",
+    "gifts": []
+  },
+  {
+    "id": "arek",
+    "name": "Arek",
+    "emoji": "⛄",
+    "message": "🎅 Drogi Mikołaju! Arek prosi w tym roku o prześcieradło o wymiarach 220 × 200 cm, koniecznie bez gumki! 😁 Jeśli budżet pozwoli, mile widziane będą również dwie poszewki na jaśki 40 × 40 cm. Tego, że będzie grzeczny nie mogę obiecać! 🎄😂",
+    "gifts": []
+  },
+  {
+    "id": "andrzej",
+    "name": "Andrzej",
+    "emoji": "📚",
+    "message": "Książkę lub książki autorstwa Kamila Janickiego. Empik ma je po 60 zł, ale w Internecie można znaleźć pakiet dwóch książek za 70 zł. Najlepiej ten pakiet + jedna z dwóch pozostałych propozycji Kamila Janickiego. Osobiście Wujek woli Kamila Janickiego.",
+    "gifts": [
+      {
+        "name": "Pakiet dwóch książek – Kamil Janicki",
+        "description": "1. „Dziesięcina”\n2. „Polskość”\nOkoło 70 zł za pakiet.",
+        "url": ""
+      },
+      {
+        "name": "„Cywilizacja Słowian” – Kamil Janicki",
+        "description": "Około 30 zł.",
+        "url": ""
+      },
+      {
+        "name": "„Średniowiecze w liczbach” – Kamil Janicki",
+        "description": "Około 40 zł.",
+        "url": ""
+      },
+      {
+        "name": "Alternatywnie: „Encyklopedia dawnej broni i uzbrojenia ochronnego”",
+        "description": "Włodzimierz Kwaśniewicz – Empik, około 100 zł.",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "id": "ola",
+    "name": "Ola",
+    "emoji": "⭐",
+    "message": "Kochany Mikołaju 🎅 Przez cały rok starałam się być grzeczna i miła dla wszystkich 😃 bardzo proszę o piękną piżamkę i 🍫❤️",
+    "gifts": [
+      {
+        "name": "Piżama Cornette Molly2 635/467",
+        "description": "Beżowa, rozmiar S.",
+        "url": "https://allegro.pl/oferta/cornette-pizama-damska-bawelniana-dlugi-rekaw-molly2-635-467-bezowa-s-18566569351"
+      }
+    ]
+  },
+  {
+    "id": "bartosz",
+    "name": "Bartosz",
+    "emoji": "🦌",
+    "message": "🎅 Drogi Mikołaju! W tym roku proszę tylko o dwie rzeczy: bukłak treningowy, żebym nie padł z pragnienia na treningu, oraz dobrą kawę, żebym w ogóle miał siłę na niego dotrzeć! 😂 Obiecuję być grzeczny… przynajmniej do końca świąt! 🎄☕",
+    "gifts": []
+  },
+  {
+    "id": "paulina",
+    "name": "Paulina",
+    "emoji": "❄️",
+    "message": "",
+    "gifts": []
+  },
+  {
+    "id": "bartlomiej",
+    "name": "Bartłomiej",
+    "emoji": "🎁",
+    "message": "",
+    "gifts": []
+  }
+];
+const home=document.getElementById('home'), detail=document.getElementById('detail'), cards=document.getElementById('cards'), letter=document.getElementById('letter');
+function el(tag,content,cls){const node=document.createElement(tag);if(content!=null)node.textContent=content;if(cls)node.className=cls;return node;}
+for(const person of people){const button=el('button',null,'person');button.type='button';const avatar=el('span',person.emoji,'avatar');avatar.setAttribute('aria-hidden','true');const text=el('span');const pending=!person.message&&!person.gifts.length;text.append(el('strong',person.name),el('small',pending?'List jeszcze nie dotarł ✉️':'Otwórz list do Mikołaja →',pending?'pending-label':''));button.append(avatar,text);button.addEventListener('click',()=>{location.hash=person.id});cards.append(button);}
+function render(){const person=people.find(p=>p.id===location.hash.slice(1));home.hidden=!!person;detail.hidden=!person;if(!person)return;letter.replaceChildren(el('h2',person.emoji+' List: '+person.name));if(person.message)letter.append(el('p',person.message));if(!person.message&&!person.gifts.length)letter.append(el('p','Mikołaj jeszcze czeka na ten list! 🎅 Zajrzyj tutaj ponownie, gdy życzenia zostaną uzupełnione.','pending'));for(const gift of person.gifts){const section=el('section',null,'gift');section.append(el('h3','🎁 '+gift.name));if(gift.description)section.append(el('p',gift.description));if(gift.url){try{const u=new URL(gift.url);if(['https:','http:'].includes(u.protocol)){const a=el('a','Zobacz prezent w sklepie ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';section.append(a)}}catch{}}letter.append(section);}window.scrollTo(0,0);}
+document.getElementById('back').addEventListener('click',()=>{location.hash='';});window.addEventListener('hashchange',render);render();
+</script>
+</body></html>
