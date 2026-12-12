@@ -38,7 +38,7 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 [hidden]{display:none !important}
 
-.snow{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+.snow{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:2}
 .snow span{
   position:absolute;
   top:-10vh;
@@ -113,7 +113,8 @@ button{cursor:pointer}
   box-shadow:0 8px 20px rgba(0,0,0,.10);
 }
 .ribbon strong{color:var(--red)}
-.budget{margin:10px auto 0;color:#f7efe0;font-size:16px;font-weight:600}
+.budget{margin:20px auto 0;color:#f7efe0;font-size:16px;font-weight:600}
+@media (prefers-reduced-motion: reduce){.snow{display:none}html{scroll-behavior:auto}.person{transition:none}}
 .signature{display:block;text-align:right;font-size:14px;color:#61726a;font-style:italic;margin-top:12px}
 .gift h3 em,.gift p em{font-style:italic}
 .gift.preferred{border-color:#d6bb82;background:#fffdf7}
@@ -265,7 +266,6 @@ main{max-width:980px; margin:0 auto; padding:28px 16px 52px}
       </div>
       <h1>Listy do Świętego Mikołaja</h1>
       <p class="subtitle">Mała świąteczna ściąga dla rodziny - żeby prezenty były trafione, a Mikołaj miał wszystko pod ręką.</p>
-      <div class="ribbon"><span>✨ Zebrane listy:</span> <strong id="progressText">0 / 0</strong></div>
       <p class="budget">🎁 Budżet na prezent: do <strong>120 zł</strong></p>
     </div>
   </header>
@@ -274,7 +274,7 @@ main{max-width:980px; margin:0 auto; padding:28px 16px 52px}
     <section class="panel" id="home">
       <div class="intro">
         <h2>Wybierz osobę</h2>
-        <aside class="tip"><span class="tip-icon" aria-hidden="true">💡</span><p>Kliknij kartę, aby otworzyć list i zobaczyć pomysły na prezent. Przy brakujących życzeniach pojawi się informacja, że list jeszcze nie dotarł.</p></aside>
+        <aside class="tip"><span class="tip-icon" aria-hidden="true">💡</span><p>Kliknij kartę, aby otworzyć list i zobaczyć pomysły na prezent.</p></aside>
       </div>
       <div class="cards" id="cards"></div>
     </section>
@@ -300,7 +300,7 @@ const people = [
     name: "Mirek",
     icon: "🛠️",
 
-    message: "🎅 Drogi Mikołaju! W tym roku ucieszyłbym się z bonu podarunkowego do Bricomarché. 🎄🎁",
+    message: "🎅 Drogi Mikołaju! W tym roku najbardziej ucieszyłbym się z bonu podarunkowego do Bricomarché. 🛠️ Zawsze znajdzie się coś do zrobienia w domu, a jak wiadomo, dobrych narzędzi nigdy za wiele! 😁 Obiecuję, że prezent się nie zmarnuje. 🎄🎁",
     gifts: [
       { name: "Bon podarunkowy do Bricomarché", description: "Praktyczny prezent, który pozwoli wybrać coś potrzebnego do domu lub majsterkowania.", url: "" }
     ]
@@ -310,7 +310,7 @@ const people = [
     name: "Bożena",
     icon: "🌷",
 
-    message: "🎅 Drogi Mikołaju! W tym roku bardzo ucieszyłabym się z bonu podarunkowego do sklepu Zara. 🎄❤️",
+    message: "🎅 Kochany Mikołaju! W tym roku marzy mi się bon podarunkowy do sklepu Zara. 🛍️ Chętnie sprawię sobie coś ładnego i zrobię małą przyjemność po świętach. Myślę, że byłam wystarczająco grzeczna, żeby zasłużyć na odrobinę zakupowego szaleństwa! 😁🎄❤️",
     gifts: [
       { name: "Bon podarunkowy do sklepu Zara", description: "", url: "" }
     ]
@@ -367,16 +367,21 @@ const people = [
     name: "Paulina",
     icon: "💝",
 
-    message: "",
-    gifts: []
+    message: "🎅 Kochany Mikołaju! W tym roku mam jedno bardzo słodkie życzenie - marzy mi się duża paczka pełna pysznych słodyczy! 🍫🍬🍭 Niech będzie w niej mnóstwo słodkich niespodzianek, które umilą mi zimowe wieczory. Obiecuję, że nic się nie zmarnuje! 😁🎄❤️",
+    gifts: [
+      { name: "Duża paczka słodyczy", description: "Różne słodkości według uznania Mikołaja. Im więcej słodkich niespodzianek, tym lepiej!", url: "" }
+    ]
   },
   {
     id: "bartlomiej",
     name: "Bartłomiej",
     icon: "🎧",
 
-    message: "",
-    gifts: []
+    message: "🎅 Drogi Mikołaju! W tym roku marzą mi się oryginalne, wysokie skarpetki Adidas w rozmiarze 42/43 (najlepiej 42). 🧦😁 Jeśli uda Ci się zmieścić w budżecie dwie paczki po 3 pary, będę zachwycony! Mogą być różne zestawy. Nie muszą być dokładnie takie jak w linku, ważne, żeby były w podobnym stylu. Jeśli jednak budżet na to nie pozwoli, jedna paczka skarpetek i coś słodkiego też sprawią mi ogromną radość! 🍫🎄",
+    gifts: [
+      { name: "Oryginalne wysokie skarpetki Adidas", description: "Rozmiar 42/43, najlepiej 42. Preferowane: 2 paczki po 3 pary (łącznie 6 par), jeśli zmieszczą się w 120 zł. Zestawy mogą się różnić. Link prowadzi do przykładowego modelu, nie jest to jedyny akceptowany produkt.", url: "https://sklep.sizeer.com/adidas-skarpety-3s-high-cr-s-3p-unisex-skarpetki-bialy-jv7416" },
+      { name: "Alternatywnie: 3 pary skarpetek + coś słodkiego", description: "Jeśli dwie paczki skarpetek przekroczą budżet, wystarczy jedna paczka i słodki dodatek. 🍫", url: "" }
+    ]
   }
 ];
 
@@ -384,7 +389,6 @@ const cards = document.getElementById('cards');
 const home = document.getElementById('home');
 const detail = document.getElementById('detail');
 const letter = document.getElementById('letter');
-const progressText = document.getElementById('progressText');
 
 function el(tag, className, text){
   const node = document.createElement(tag);
@@ -406,9 +410,6 @@ function hasContent(person){
   return Boolean((person.message && person.message.trim()) || (person.gifts && person.gifts.length));
 }
 
-const readyCount = people.filter(hasContent).length;
-progressText.textContent = `${readyCount} / ${people.length}`;
-
 for (const person of people) {
   const button = el('button', 'person');
   button.type = 'button';
@@ -418,8 +419,7 @@ for (const person of people) {
   const icon = el('div', 'icon-wrap', person.icon);
   icon.setAttribute('aria-hidden', 'true');
 
-  const status = el('span', `status ${hasContent(person) ? 'ready' : 'pending'}`, hasContent(person) ? 'Gotowe' : 'Oczekuje');
-  top.append(icon, status);
+  top.append(icon);
 
   const content = el('div', 'person-content');
   content.append(el('strong', '', person.name));
@@ -501,7 +501,7 @@ const snow = document.getElementById('snow');
 const flakes = 24;
 for(let i=0;i<flakes;i++){
   const flake = document.createElement('span');
-  flake.textContent = '✦';
+  flake.textContent = ['❄', '❅', '❆'][i % 3];
   flake.style.left = `${Math.random()*100}%`;
   flake.style.fontSize = `${10 + Math.random()*10}px`;
   flake.style.opacity = `${0.45 + Math.random()*0.5}`;
