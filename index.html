@@ -113,6 +113,13 @@ button{cursor:pointer}
   box-shadow:0 8px 20px rgba(0,0,0,.10);
 }
 .ribbon strong{color:var(--red)}
+.budget{margin:10px auto 0;color:#f7efe0;font-size:16px;font-weight:600}
+.signature{display:block;text-align:right;font-size:14px;color:#61726a;font-style:italic;margin-top:12px}
+.gift h3 em,.gift p em{font-style:italic}
+.gift.preferred{border-color:#d6bb82;background:#fffdf7}
+.gift.alternative{grid-column:1/-1}
+.gift-group-heading{grid-column:1/-1;margin:0;color:var(--green);font-size:18px}
+.gift-group-heading.alternative-heading{margin-top:8px}
 
 main{max-width:980px; margin:0 auto; padding:28px 16px 52px}
 .panel{
@@ -259,6 +266,7 @@ main{max-width:980px; margin:0 auto; padding:28px 16px 52px}
       <h1>Listy do Świętego Mikołaja</h1>
       <p class="subtitle">Mała świąteczna ściąga dla rodziny - żeby prezenty były trafione, a Mikołaj miał wszystko pod ręką.</p>
       <div class="ribbon"><span>✨ Zebrane listy:</span> <strong id="progressText">0 / 0</strong></div>
+      <p class="budget">🎁 Budżet na prezent: do <strong>120 zł</strong></p>
     </div>
   </header>
 
@@ -292,7 +300,7 @@ const people = [
     name: "Mirek",
     icon: "🛠️",
 
-    message: "",
+    message: "🎅 Drogi Mikołaju! W tym roku ucieszyłbym się z bonu podarunkowego do Bricomarché. 🎄🎁",
     gifts: [
       { name: "Bon podarunkowy do Bricomarché", description: "Praktyczny prezent, który pozwoli wybrać coś potrzebnego do domu lub majsterkowania.", url: "" }
     ]
@@ -302,8 +310,10 @@ const people = [
     name: "Bożena",
     icon: "🌷",
 
-    message: "",
-    gifts: []
+    message: "🎅 Drogi Mikołaju! W tym roku bardzo ucieszyłabym się z bonu podarunkowego do sklepu Zara. 🎄❤️",
+    gifts: [
+      { name: "Bon podarunkowy do sklepu Zara", description: "", url: "" }
+    ]
   },
   {
     id: "arek",
@@ -311,6 +321,7 @@ const people = [
     icon: "🛏️",
 
     message: "🎅 Drogi Mikołaju! Arek prosi w tym roku o prześcieradło o wymiarach 220 × 200 cm, koniecznie bez gumki! 😁 Jeśli budżet pozwoli, mile widziane będą również dwie poszewki na jaśki 40 × 40 cm. Tego, że będzie grzeczny nie mogę obiecać! 🎄😂",
+    signature: "~ Przekazał syn Bartosz",
     gifts: [
       { name: "Prześcieradło 220 × 200 cm", description: "Koniecznie bez gumki.", url: "" },
       { name: "2 poszewki na jaśki 40 × 40 cm", description: "Dodatkowo, jeśli budżet pozwoli.", url: "" }
@@ -321,12 +332,12 @@ const people = [
     name: "Andrzej",
     icon: "📚",
 
-    message: "Najchętniej książki Kamila Janickiego. Najlepsza opcja to pakiet dwóch książek + jedna dodatkowa pozycja z pozostałych propozycji. Alternatywnie może być encyklopedia dawnej broni i uzbrojenia ochronnego, ale pierwszeństwo mają książki Kamila Janickiego.",
+    message: "🎅 Drogi Mikołaju! W tym roku najbardziej ucieszyłbym się z trzech książek Kamila Janickiego: pakietu dwóch książek oraz jednej z dwóch dodatkowych propozycji wymienionych poniżej. 📚🎄\n\nPakiet można znaleźć w internecie za około 70 zł, a razem z dodatkową książką koszt wyniesie około 100–110 zł. Alternatywnie ucieszyłbym się z książki Włodzimierza Kwaśniewicza, ale zdecydowanie wolę książki Kamila Janickiego.",
     gifts: [
-      { name: "Pakiet dwóch książek – Kamil Janicki", description: "1. „Dziesięcina”\n2. „Polskość”\nSzacunkowo około 70 zł za pakiet.", url: "" },
-      { name: "„Cywilizacja Słowian” – Kamil Janicki", description: "Około 30 zł.", url: "" },
-      { name: "„Średniowiecze w liczbach” – Kamil Janicki", description: "Około 40 zł.", url: "" },
-      { name: "Alternatywa: „Encyklopedia dawnej broni i uzbrojenia ochronnego”", description: "Włodzimierz Kwaśniewicz – w Empiku około 100 zł. Osobiście bardziej preferowane są jednak książki Kamila Janickiego.", url: "" }
+      { group: "Najbardziej oczekiwany prezent: pakiet + jedna dodatkowa książka", name: "Pakiet dwóch książek – Kamil Janicki", description: "1. „Dziesięcina”\n2. „Polskość”\nOkoło 70 zł za pakiet w internecie (w Empiku około 60 zł za książkę).", url: "" },
+      { group: "Do pakietu wybierz jedną z dwóch książek Kamila Janickiego", name: "„Cywilizacja Słowian”", description: "Około 30 zł.", url: "" },
+      { name: "„Średniowiecze w liczbach”", description: "Około 40 zł.", url: "" },
+      { group: "Alternatywa zamiast powyższego zestawu", alternative: true, name: "„Encyklopedia dawnej broni i uzbrojenia ochronnego”", description: "Włodzimierz Kwaśniewicz – w Empiku około 100 zł.", url: "" }
     ]
   },
   {
@@ -382,6 +393,15 @@ function el(tag, className, text){
   return node;
 }
 
+function bookText(tag, className, text){
+  const node = el(tag, className);
+  for (const part of text.split(/(„[^”]+”)/g)) {
+    if (part.startsWith('„') && part.endsWith('”')) node.append(el('em', '', part));
+    else node.append(document.createTextNode(part));
+  }
+  return node;
+}
+
 function hasContent(person){
   return Boolean((person.message && person.message.trim()) || (person.gifts && person.gifts.length));
 }
@@ -427,7 +447,9 @@ function renderDetail(person){
   wrapper.append(head);
 
   if (person.message) {
-    wrapper.append(el('p', 'lead', person.message));
+    const lead = el('p', 'lead', person.message);
+    if (person.signature) lead.append(el('span', 'signature', person.signature));
+    wrapper.append(lead);
   }
 
   if (!hasContent(person)) {
@@ -437,9 +459,10 @@ function renderDetail(person){
   if (person.gifts && person.gifts.length) {
     const grid = el('div', 'gifts-grid');
     for (const gift of person.gifts) {
-      const item = el('section', 'gift');
-      item.append(el('h3', '', `🎁 ${gift.name}`));
-      if (gift.description) item.append(el('p', '', gift.description));
+      if (gift.group) grid.append(el('h3', `gift-group-heading${gift.alternative ? ' alternative-heading' : ''}`, gift.group));
+      const item = el('section', 'gift' + (person.id === 'andrzej' ? (gift.alternative ? ' alternative' : ' preferred') : ''));
+      item.append(bookText('h3', '', `🎁 ${gift.name}`));
+      if (gift.description) item.append(bookText('p', '', gift.description));
       if (gift.url) {
         try {
           const u = new URL(gift.url);
